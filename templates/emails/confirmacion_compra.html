@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<body style="margin:0;padding:24px 12px;background:#f7f0e3;font-family:Arial,Helvetica,sans-serif;color:#3a3a3a;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;">
+    <tr>
+      <td style="background:#1a3d2b;padding:32px 24px;text-align:center;">
+        <div style="color:#c9a84c;font-size:12px;letter-spacing:3px;text-transform:uppercase;">Cascada El Meco · SLP</div>
+        <h1 style="margin:8px 0 0;color:#ffffff;font-family:Georgia,serif;font-size:28px;">El Sundial</h1>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:28px 24px;">
+        <h2 style="margin:0 0 8px;color:#1a3d2b;font-family:Georgia,serif;">¡Gracias por tu compra, {{ compra.comprador }}!</h2>
+        <p style="margin:0 0 20px;line-height:1.5;">Tu compra quedó registrada correctamente. Presenta tu folio el día de tu visita.</p>
+
+        <div style="background:#edf5ed;border-left:4px solid #c9a84c;border-radius:8px;padding:14px 16px;margin-bottom:20px;word-break:break-all;">
+          <strong style="color:#1a3d2b;">Folio</strong><br>{{ compra.folio }}
+        </div>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;">
+          <tr><td style="padding:10px 0;border-bottom:1px solid #eee;">Tipo de entrada</td><td align="right" style="padding:10px 0;border-bottom:1px solid #eee;"><strong>{{ compra.tipo_entrada.nombre }}</strong></td></tr>
+          <tr><td style="padding:10px 0;border-bottom:1px solid #eee;">Fecha de visita</td><td align="right" style="padding:10px 0;border-bottom:1px solid #eee;"><strong>{{ compra.fecha_visita|date:"d/m/Y" }}</strong></td></tr>
+          <tr><td style="padding:10px 0;border-bottom:1px solid #eee;">Cantidad</td><td align="right" style="padding:10px 0;border-bottom:1px solid #eee;"><strong>{{ compra.cantidad }}</strong></td></tr>
+          <tr><td style="padding:10px 0;border-bottom:1px solid #eee;">Precio unitario</td><td align="right" style="padding:10px 0;border-bottom:1px solid #eee;"><strong>${{ compra.precio_unitario }} MXN</strong></td></tr>
+          {% if compra.tarjeta_ultimos4 %}<tr><td style="padding:10px 0;border-bottom:1px solid #eee;">Pagado con</td><td align="right" style="padding:10px 0;border-bottom:1px solid #eee;"><strong>{{ compra.tarjeta_marca }} •••• {{ compra.tarjeta_ultimos4 }}</strong></td></tr>{% endif %}
+          <tr><td style="padding:12px 0;font-size:16px;">Total</td><td align="right" style="padding:12px 0;font-size:20px;color:#1a3d2b;"><strong>${{ compra.total }} MXN</strong></td></tr>
+        </table>
+
+        <p style="margin:24px 0 0;font-size:13px;color:#777;line-height:1.5;">
+          Fecha de compra: {{ compra.fecha_compra|date:"d/m/Y H:i" }}<br>
+          ¿Dudas? Escríbenos por <a href="https://wa.me/528312413051" style="color:#2e6b47;">WhatsApp</a>.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td style="background:#0d1a10;padding:18px 24px;text-align:center;color:rgba(255,255,255,0.6);font-size:12px;">
+        Paraje El Chalan · Colonia Agrícola El Meco, El Naranjo, San Luis Potosí, México
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

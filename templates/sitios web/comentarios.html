@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comentarios y Reseñas — El Sundial</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    {% include 'partials/nav.html' %}
+
+    <!-- ENCABEZADO -->
+    <section class="page-hero">
+        <span class="etiqueta-seccion">Tu opinión importa</span>
+        <h1>Comentarios y Reseñas</h1>
+        <p>Lee lo que opinan nuestros visitantes y comparte tu experiencia</p>
+        <div class="linea-dorada" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- RESUMEN DE CALIFICACIÓN -->
+    <div style="background: var(--verde-oscuro); padding: 50px 40px; text-align: center;">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 50px; flex-wrap: wrap; max-width: 700px; margin: 0 auto;">
+            <div>
+                <div style="font-family:'Playfair Display',serif; font-size:5rem; color:var(--dorado); line-height:1;" id="prom-numero">{{ promedio|floatformat:1 }}</div>
+                <div style="color:rgba(255,255,255,0.6); font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Calificación promedio</div>
+                <div style="color:var(--dorado); font-size:1.4rem; letter-spacing:4px; margin-top:6px;" id="prom-estrellas">{{ promedio_estrellas }}</div>
+            </div>
+            <div style="height:80px; width:1px; background:rgba(255,255,255,0.15);"></div>
+            <div>
+                <div style="font-family:'Playfair Display',serif; font-size:5rem; color:var(--dorado); line-height:1;" id="total-resenas">{{ total_resenas }}</div>
+                <div style="color:rgba(255,255,255,0.6); font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Reseñas publicadas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMENTARIOS -->
+    <div class="comentarios-layout">
+
+        <!-- FORMULARIO -->
+        <div class="formulario-card">
+            <h2>Deja tu Reseña</h2>
+            <p>¡Cuéntanos cómo fue tu visita a El Sundial!</p>
+
+            <div id="alerta-form" class="alerta"></div>
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="alerta">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+                
+            <form id="form-comentario" method="POST">
+                {% csrf_token %}
+
+                <div class="form-grupo">
+                    <label for="nombre">Tu nombre</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. María García" maxlength="60" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="visita">¿Cuándo nos visitaste?</label>
+                    <select id="visita" name="visita">
+                        <option value="">Selecciona una opción</option>
+                        <option value="Esta semana">Esta semana</option>
+                        <option value="Este mes">Este mes</option>
+                        <option value="Hace 2-3 meses">Hace 2-3 meses</option>
+                        <option value="Hace más de 6 meses">Hace más de 6 meses</option>
+                        <option value="Hace más de un año">Hace más de un año</option>
+                    </select>
+                </div>
+
+                <div class="form-grupo">
+                    <label>Calificación</label>
+                    <div class="estrellas-input" role="group" aria-label="Calificación en estrellas">
+                        <input type="radio" id="star5" name="estrellas" value="5">
+                        <label for="star5" title="Excelente">★</label>
+                        <input type="radio" id="star4" name="estrellas" value="4">
+                        <label for="star4" title="Muy bueno">★</label>
+                        <input type="radio" id="star3" name="estrellas" value="3">
+                        <label for="star3" title="Bueno">★</label>
+                        <input type="radio" id="star2" name="estrellas" value="2">
+                        <label for="star2" title="Regular">★</label>
+                        <input type="radio" id="star1" name="estrellas" value="1">
+                        <label for="star1" title="Malo">★</label>
+                    </div>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="comentario">Tu experiencia</label>
+                    <textarea id="comentario" name="comentario" placeholder="Cuéntanos qué fue lo que más te gustó, cómo fueron las actividades, la comida, el trato..." maxlength="500" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-enviar">
+                    <i class="fa-solid fa-paper-plane"></i> &nbsp; Publicar Reseña
+                </button>
+
+            </form>
+        </div>
+
+        <!-- LISTA DE RESEÑAS -->
+        <div>
+            <span class="etiqueta-seccion" style="display:block; margin-bottom:12px;">Lo que dicen nuestros visitantes</span>
+            <h2 style="font-family:'Playfair Display',serif; color:var(--verde-oscuro); font-size:1.8rem; margin-bottom:28px;">Opiniones</h2>
+
+            <div class="resenas-lista" id="lista-resenas">
+                {% for resena in resenas %}
+                    <article class="resena-card">
+                        <div class="avatar">
+                            {{ resena.nombre|first|upper}}
+                        </div>
+
+                        <div class="resena-contenido">
+                            <div class="resena-header">
+                                <strong>{{ resena.nombre }}</strong>
+                                <span class="resena-estrellas">
+                                    {% for numero in "12345" %}
+                                        {% if forloop.counter <= resena.estrellas %}
+                                            ★
+                                        {% else %}
+                                            ☆
+                                        {% endif %}
+                                    {% endfor %}
+                                </span>
+                            </div>
+                            <p class="resena-fecha">
+                                {{ resena.fecha_creacion|date:"d/m/Y" }}
+                            </p>
+                            {% if resena.visita %}
+                                <p>Visita: {{ resena.visita }}</p>
+                            {% endif %}
+
+                            <p class="resena-texto">
+                                {{ resena.comentario }}
+                            </p>
+                        </div>
+                    </article>
+                {% empty %}
+                    <div class="sin-resenas">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <p>Aún no hay reseñas. ¡Sé el primero en compartir tu experiencia!</p>
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <div id="sin-resenas" class="sin-resenas" style="display:none;">
+                <i class="fa-regular fa-comment-dots"></i>
+                <p>Aún no hay reseñas. ¡Sé el primero en compartir tu experiencia!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="extra">
+        <h2>¿Listo para Vivir la Experiencia?</h2>
+        <p>Ven y crea tus propios recuerdos en El Sundial.</p>
+        <a href="{% url 'ubicacion' %}" class="btn">Cómo Llegar</a>
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'partials/footer.html' %}
+
+    <script src="{% static 'js/main.js' %}"></script>
+    
+</body>
+</html>
+

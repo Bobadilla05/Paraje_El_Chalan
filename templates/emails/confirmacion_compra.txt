@@ -1,0 +1,18 @@
+¡Gracias por tu compra, {{ compra.comprador }}!
+
+Tu compra en El Sundial · Cascada El Meco quedó registrada correctamente.
+
+Folio: {{ compra.folio }}
+Tipo de entrada: {{ compra.tipo_entrada.nombre }}
+Fecha de visita: {{ compra.fecha_visita|date:"d/m/Y" }}
+Cantidad: {{ compra.cantidad }}
+Precio unitario: ${{ compra.precio_unitario }} MXN
+Total: ${{ compra.total }} MXN
+{% if compra.tarjeta_ultimos4 %}Pagado con: {{ compra.tarjeta_marca }} •••• {{ compra.tarjeta_ultimos4 }}
+{% endif %}Estado: {{ compra.get_estado_display }}
+Fecha de compra: {{ compra.fecha_compra|date:"d/m/Y H:i" }}
+
+Presenta este folio el día de tu visita.
+Si tienes dudas, escríbenos por WhatsApp: https://wa.me/528312413051
+
+Paraje El Chalan · Colonia Agrícola El Meco, El Naranjo, San Luis Potosí.

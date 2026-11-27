@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprobante de Compra — El Sundial</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    {% include 'partials/nav.html' %}
+
+    <!-- ENCABEZADO -->
+    <section class="page-hero">
+        <span class="etiqueta-seccion">¡Gracias por tu compra!</span>
+        <h1>Compra Registrada</h1>
+        <p>Tu visita a la Cascada El Meco está confirmada</p>
+        <div class="linea-dorada" style="margin-top:16px;"></div>
+    </section>
+
+    <section class="comprobante-wrap">
+        <div class="comprobante-card">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="aviso-compra aviso-{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <div class="comprobante-folio">
+                <span>Folio de compra</span>
+                <strong>{{ compra.folio }}</strong>
+            </div>
+
+            <h3>Datos de la compra</h3>
+
+            <div class="comprobante-fila"><span>Visitante</span><strong>{{ compra.comprador }}</strong></div>
+            <div class="comprobante-fila"><span>Correo</span><strong>{{ compra.correo }}</strong></div>
+            <div class="comprobante-fila"><span>Tipo de entrada</span><strong>{{ compra.tipo_entrada.nombre }}</strong></div>
+            <div class="comprobante-fila"><span>Fecha de visita</span><strong>{{ compra.fecha_visita|date:"d/m/Y" }}</strong></div>
+            <div class="comprobante-fila"><span>Cantidad</span><strong>{{ compra.cantidad }}</strong></div>
+            <div class="comprobante-fila"><span>Precio unitario</span><strong>${{ compra.precio_unitario }} MXN</strong></div>
+            <div class="comprobante-fila comprobante-total"><span>Total</span><strong>${{ compra.total }} MXN</strong></div>
+            {% if compra.tarjeta_ultimos4 %}
+            <div class="comprobante-fila"><span>Pagado con</span><strong>{{ compra.tarjeta_marca }} •••• {{ compra.tarjeta_ultimos4 }}</strong></div>
+            {% endif %}
+            <div class="comprobante-fila"><span>Estado</span><strong>{{ compra.get_estado_display }}</strong></div>
+            <div class="comprobante-fila"><span>Fecha de registro</span><strong>{{ compra.fecha_compra|date:"d/m/Y H:i" }}</strong></div>
+
+            <p class="compra-nota">
+                {% if compra.correo_enviado %}
+                    <i class="fa-solid fa-envelope-circle-check"></i> Confirmación enviada a {{ compra.correo }}.
+                {% else %}
+                    <i class="fa-solid fa-circle-info"></i> Guarda o imprime este comprobante para tu visita.
+                {% endif %}
+            </p>
+
+            <div class="comprobante-acciones">
+                <a class="boton-comprobante boton-primario" href="{% url 'misitio-home' %}">Volver al inicio</a>
+                <button type="button" class="boton-comprobante boton-secundario" onclick="window.print()">
+                    <i class="fa-solid fa-print"></i> Imprimir
+                </button>
+            </div>
+        </div>
+    </section>
+
+    {% include 'partials/footer.html' %}
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

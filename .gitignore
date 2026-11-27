@@ -1,0 +1,19 @@
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+
+# Bases de datos locales y respaldos
+db.sqlite3
+db_backup.sqlite3
+db_backup_antes_correccion.sqlite3
+
+# Variables de entorno
+.env
+
+# Configuración local
+.vscode/

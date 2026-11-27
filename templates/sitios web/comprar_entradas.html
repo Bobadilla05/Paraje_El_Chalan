@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprar Entradas — El Sundial</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    {% include 'partials/nav.html' %}
+
+    <!-- ENCABEZADO -->
+    <section class="page-hero">
+        <span class="etiqueta-seccion">Reserva tu visita</span>
+        <h1>Compra tus Entradas</h1>
+        <p>Asegura tu lugar en la Cascada El Meco</p>
+        <div class="linea-dorada" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- COMPRA -->
+    <section class="compra-layout">
+
+        <div class="compra-info">
+            <span class="etiqueta-seccion">Tu entrada</span>
+            <h2>{{ tipo_entrada.nombre }}</h2>
+            <p>{{ tipo_entrada.descripcion }}</p>
+            <div class="compra-precio">
+                <span>${{ tipo_entrada.precio }}</span> MXN por persona
+            </div>
+            <ul class="lista-servicios">
+                <li><i class="fa-solid fa-check"></i> Acceso a la cascada y áreas de nado</li>
+                <li><i class="fa-solid fa-check"></i> Regaderas y vestidores</li>
+                <li><i class="fa-solid fa-check"></i> Confirmación en tu correo electrónico</li>
+            </ul>
+        </div>
+
+        <div class="formulario-card compra-form">
+            <h2>Datos de la compra</h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="aviso-compra aviso-{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" autocomplete="off">
+                {% csrf_token %}
+
+                <div class="form-grupo">
+                    <label for="comprador">Nombre completo</label>
+                    <input type="text" id="comprador" name="comprador" maxlength="100" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="correo">Correo electrónico (Gmail)</label>
+                    <input type="email" id="correo" name="correo" maxlength="254" placeholder="tucorreo@gmail.com" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="fecha_visita">Fecha de visita</label>
+                    <input type="date" id="fecha_visita" name="fecha_visita" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="cantidad">Cantidad de entradas</label>
+                    <input type="number" id="cantidad" name="cantidad" min="1" max="20" value="1" required>
+                </div>
+
+                <h3 class="pago-titulo"><i class="fa-solid fa-credit-card"></i> Pago con tarjeta</h3>
+
+                <div class="form-grupo">
+                    <label for="titular_tarjeta">Nombre en la tarjeta</label>
+                    <input type="text" id="titular_tarjeta" name="titular_tarjeta" maxlength="100" autocomplete="cc-name" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="numero_tarjeta">Número de tarjeta</label>
+                    <input type="text" id="numero_tarjeta" name="numero_tarjeta" inputmode="numeric" maxlength="23" placeholder="1234 5678 9012 3456" autocomplete="cc-number" required>
+                </div>
+
+                <div class="form-fila">
+                    <div class="form-grupo">
+                        <label for="vigencia_tarjeta">Vigencia (MM/AA)</label>
+                        <input type="text" id="vigencia_tarjeta" name="vigencia_tarjeta" inputmode="numeric" maxlength="5" placeholder="MM/AA" autocomplete="cc-exp" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="cvv_tarjeta">CVV</label>
+                        <input type="password" id="cvv_tarjeta" name="cvv_tarjeta" inputmode="numeric" maxlength="4" placeholder="•••" autocomplete="cc-csc" required>
+                    </div>
+                </div>
+
+                <p class="compra-nota pago-nota"><i class="fa-solid fa-lock"></i> Pago simulado: solo se guardan la marca y los últimos 4 dígitos de tu tarjeta.</p>
+
+                <div class="compra-total">
+                    <span>Total estimado</span>
+                    <strong id="total">${{ tipo_entrada.precio }} MXN</strong>
+                </div>
+
+                <button type="submit" class="btn-enviar">
+                    <i class="fa-solid fa-ticket"></i> Confirmar compra
+                </button>
+                <p class="compra-nota">Te enviaremos el comprobante al correo que registres.</p>
+            </form>
+        </div>
+
+    </section>
+
+    {% include 'partials/footer.html' %}
+
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        (function () {
+            const cantidad = document.getElementById("cantidad");
+            const total = document.getElementById("total");
+            const fecha = document.getElementById("fecha_visita");
+            const precioUnitario = parseFloat("{{ tipo_entrada.precio|stringformat:'f' }}");
+
+            // No permitir fechas pasadas
+            const hoy = new Date();
+            fecha.min = hoy.getFullYear() + "-" +
+                String(hoy.getMonth() + 1).padStart(2, "0") + "-" +
+                String(hoy.getDate()).padStart(2, "0");
+
+            function calcularTotal() {
+                const n = Number(cantidad.value);
+                if (Number.isInteger(n) && n >= 1 && n <= 20) {
+                    total.textContent = "$" + (n * precioUnitario).toFixed(2) + " MXN";
+                } else {
+                    total.textContent = "Cantidad no válida";
+                }
+            }
+
+            // ---- Formato de los campos de tarjeta ----
+            const numeroTarjeta = document.getElementById("numero_tarjeta");
+            const vigenciaTarjeta = document.getElementById("vigencia_tarjeta");
+            const cvvTarjeta = document.getElementById("cvv_tarjeta");
+
+            numeroTarjeta.addEventListener("input", function () {
+                const d = this.value.replace(/\D/g, "").slice(0, 19);
+                this.value = d.replace(/(.{4})/g, "$1 ").trim();
+            });
+
+            vigenciaTarjeta.addEventListener("input", function () {
+                let d = this.value.replace(/\D/g, "").slice(0, 4);
+                this.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d;
+            });
+
+            cvvTarjeta.addEventListener("input", function () {
+                this.value = this.value.replace(/\D/g, "").slice(0, 4);
+            });
+
+            cantidad.addEventListener("input", calcularTotal);
+            calcularTotal();
+        })();
+    </script>
+</body>
+</html>

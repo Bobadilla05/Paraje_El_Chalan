@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividades — El Sundial</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    {% include 'partials/nav.html' %}
+
+    <!-- ENCABEZADO -->
+    <section class="page-hero">
+        <span class="etiqueta-seccion">Emoción sin límites</span>
+        <h1>Actividades</h1>
+        <p>Sumérgete en experiencias únicas rodeado de naturaleza</p>
+        <div class="linea-dorada" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- INTRO -->
+    <div class="intro" style="padding-bottom: 10px;">
+        <span class="etiqueta-seccion">Qué hacer</span>
+        <h2>Aventura para Todos</h2>
+        <p>En El Sundial encontrarás actividades diseñadas para todas las edades. Desde la adrenalina de los saltos hasta la calma de un paseo en canoa — hay algo especial esperándote.</p>
+    </div>
+
+    <!-- TARJETAS DE ACTIVIDADES -->
+    <section class="actividades-grid">
+
+        <!-- TUBING -->
+        <div class="actividad-card">
+            <div class="actividad-icono agua">
+                <img src="{% static 'imagenes/Tubing.jpeg' %}" alt="Tubing en El Sundial" class="img-actividad">
+            </div>
+            <div class="actividad-body">
+                <span class="badge badge-agua" style="margin-bottom:12px;">Acuático</span>
+                <h3>Tubing</h3>
+                <p>Deslízate sobre el agua a bordo de una llanta inflable y siente la emoción del río. Esta actividad es perfecta para quienes buscan una experiencia refrescante y llena de risas en grupo.</p>
+                <ul class="lista-servicios">
+                    <li><i class="fa-solid fa-check"></i> Equipo incluido (llanta y chaleco)</li>
+                    <li><i class="fa-solid fa-check"></i> Guía de seguridad en todo momento</li>
+                    <li><i class="fa-solid fa-check"></i> Apto para todas las edades</li>
+                    <li><i class="fa-solid fa-check"></i> Duración aproximada: 30 min</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SALTOS EN CASCADA -->
+        <div class="actividad-card">
+            <div class="actividad-icono salto">
+                <img src="{% static 'imagenes/Saltoscascada.jpeg' %}" alt="Saltos en cascada El Sundial" class="img-actividad">
+            </div>
+            <div class="actividad-body">
+                <span class="badge badge-aventura" style="margin-bottom:12px;">Aventura extrema</span>
+                <h3>Saltos en Cascada</h3>
+                <p>Atrévete a saltar desde las rocas de nuestra impresionante cascada. Una experiencia de adrenalina pura que te dejará un recuerdo imborrable y una historia que contar.</p>
+                <ul class="lista-servicios">
+                    <li><i class="fa-solid fa-check"></i> Múltiples alturas disponibles (3–8 m)</li>
+                    <li><i class="fa-solid fa-check"></i> Instructor certificado presente</li>
+                    <li><i class="fa-solid fa-check"></i> Chaleco salvavidas obligatorio</li>
+                    <li><i class="fa-solid fa-check"></i> Mínimo 12 años de edad</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PASEO EN CANOA -->
+        <div class="actividad-card">
+            <div class="actividad-icono canoa">
+                <img src="{% static 'imagenes/PaseoCanoa.jpeg' %}" alt="Paseo en canoa El Sundial" class="img-actividad">
+            </div>
+            <div class="actividad-body">
+                <span class="badge badge-agua" style="margin-bottom:12px;">Tranquilo</span>
+                <h3>Paseo en Canoa</h3>
+                <p>Explora los rincones más tranquilos del río a bordo de una canoa. Ideal para parejas y familias que desean disfrutar del paisaje a su propio ritmo, sin apresurarse.</p>
+                <ul class="lista-servicios">
+                    <li><i class="fa-solid fa-check"></i> Canoas para 2 y 4 personas</li>
+                    <li><i class="fa-solid fa-check"></i> Remos y chalecos incluidos</li>
+                    <li><i class="fa-solid fa-check"></i> Recorrido guiado opcional</li>
+                    <li><i class="fa-solid fa-check"></i> Duración: 45 min – 1 hora</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- NADO EN EL AGUA -->
+        <div class="actividad-card">
+            <div class="actividad-icono nadar">
+                <img src="{% static 'imagenes/Nado.jpeg' %}" alt="Nado en el río El Sundial" class="img-actividad">
+            </div>
+            <div class="actividad-body">
+                <span class="badge badge-agua" style="margin-bottom:12px;">Libre</span>
+                <h3>Nado en el Río</h3>
+                <p>Disfruta de las cristalinas aguas naturales del río. Un baño refrescante bajo la sombra de los árboles y al pie de la cascada — la mejor forma de conectar con la naturaleza.</p>
+                <ul class="lista-servicios">
+                    <li><i class="fa-solid fa-check"></i> Áreas delimitadas y seguras</li>
+                    <li><i class="fa-solid fa-check"></i> Salvavidas en turno permanente</li>
+                    <li><i class="fa-solid fa-check"></i> Regaderas y vestidores disponibles</li>
+                    <li><i class="fa-solid fa-check"></i> Acceso libre incluido en tu visita</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- AVISO IMPORTANTE -->
+    <div style="max-width:900px; margin: 0 auto 80px; padding: 0 40px;">
+        <div style="background: var(--blanco); border-left: 4px solid var(--dorado); border-radius: var(--radio); padding: 24px 28px; box-shadow: var(--sombra); display: flex; gap: 16px; align-items: flex-start;">
+            <i class="fa-solid fa-circle-info" style="color: var(--dorado); font-size: 1.3rem; margin-top: 2px; flex-shrink:0;"></i>
+            <div>
+                <strong style="color: var(--verde-oscuro); font-family: 'Playfair Display', serif; font-size: 1rem;">Recomendaciones de seguridad</strong>
+                <p style="color: #666; font-size: 0.9rem; margin-top: 6px; font-weight: 300;">Todas las actividades se realizan bajo supervisión del personal calificado de El Sundial. 
+                    Te recomendamos traer ropa de baño, calzado adecuado para agua y protector solar. Algunas actividades pueden no estar disponibles en temporada de lluvias por razones de seguridad.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENIDO EXTRA -->
+    <section class="extra">
+        <h2>¿Listo para la Aventura?</h2>
+        <p>Contáctanos para reservar tu lugar o visítanos cualquier día del año.</p>
+        <a href="{% url 'ubicacion' %}" class="btn">Cómo Llegar</a>
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'partials/footer.html' %}
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
+

@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paraje El Chalan — Cascada El Meco, SLP</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="encabezado-particles"></div>
+        <div class="overlay">
+
+            <!-- LOGO SVG -->
+            <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo El Sundial">
+                <!-- Círculo exterior -->
+                <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(201,168,76,0.6)" stroke-width="1.5"/>
+                <!-- Cascada / agua -->
+                <path d="M40 75 Q50 62 60 75 Q70 88 80 75" fill="none" stroke="#3dbdd6" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M42 82 Q52 69 62 82 Q72 95 82 82" fill="none" stroke="rgba(61,189,214,0.5)" stroke-width="2" stroke-linecap="round"/>
+                <!-- Montaña -->
+                <path d="M25 78 L60 30 L95 78 Z" fill="rgba(46,107,71,0.3)" stroke="#2e6b47" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M43 78 L60 52 L77 78 Z" fill="rgba(26,61,43,0.5)" stroke="#1a3d2b" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Sol/Sundial -->
+                <circle cx="60" cy="38" r="8" fill="#c9a84c" opacity="0.9"/>
+                <line x1="60" y1="25" x2="60" y2="22" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+                <line x1="60" y1="51" x2="60" y2="54" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+                <line x1="47" y1="38" x2="44" y2="38" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+                <line x1="73" y1="38" x2="76" y2="38" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+                <line x1="50.5" y1="29.5" x2="48.4" y2="27.4" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="69.5" y1="46.5" x2="71.6" y2="48.6" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="69.5" y1="29.5" x2="71.6" y2="27.4" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="50.5" y1="46.5" x2="48.4" y2="48.6" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Texto -->
+                <text x="60" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="rgba(255,255,255,0.9)" letter-spacing="4">SUNDIAL</text>
+            </svg>
+
+            <span class="subtitulo-hero">Cascada El Meco · SLP</span>
+            <h1>Paraje El Chalan</h1>
+            <div class="linea-dorada"></div>
+            <p>Descubre un paraíso natural en San Luis Potosí</p>
+            <a href="{% url 'actividades' %}" class="btn">Explorar</a>
+        </div>
+
+        <div class="scroll-indicador">
+            <svg width="16" height="24" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="14" height="22" rx="7" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+                <circle cx="8" cy="8" r="2" fill="rgba(255,255,255,0.6)"/>
+            </svg>
+            <span>Scroll</span>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN -->
+    {% include 'partials/nav.html' %}
+
+    <!-- INTRO -->
+    <section class="intro">
+        <span class="etiqueta-seccion">Bienvenido</span>
+        <h2>Un Rincón Escondido de la Naturaleza</h2>
+        <p>Paraje El Chalan, ubicado en la Colonia Agrícola El Meco, El Naranjo, es un destino que combina la majestuosidad de una cascada imponente, la tranquilidad de la naturaleza y la emoción de la aventura. Un lugar perfecto para desconectarte del mundo y reconectar contigo mismo.</p>
+    </section>
+
+    <!-- SECCIONES -->
+    <section class="secciones">
+        <div class="contenido">
+            <div class="icono-tarjeta">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h3>Naturaleza</h3>
+            <p>Vegetación exuberante y paisajes únicos que te dejarán sin aliento.</p>
+        </div>
+        <div class="contenido">
+            <div class="icono-tarjeta">
+                <i class="fa-solid fa-water"></i>
+            </div>
+            <h3>Aventura</h3>
+            <p>Actividades acuáticas y experiencias llenas de adrenalina.</p>
+        </div>
+        <div class="contenido">
+            <div class="icono-tarjeta">
+                <i class="fa-solid fa-bed"></i>
+            </div>
+            <h3>Descanso</h3>
+            <p>Cabañas y espacios para relajarse y disfrutar en armonía.</p>
+        </div>
+        <div class="contenido">
+            <div class="icono-tarjeta">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h3>Gastronomía</h3>
+            <p>Gran variedad de platillos exquisitos en nuestro restaurante buffet.</p>
+        </div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-numero" data-target="5000" data-sufijo="+">0</span>
+            <span class="stat-label">Visitantes anuales</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-numero" data-target="4" data-sufijo="">0</span>
+            <span class="stat-label">Actividades disponibles</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-numero" data-target="15" data-sufijo="">0</span>
+            <span class="stat-label">Metros de cascada</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-numero" data-target="365" data-sufijo="">0</span>
+            <span class="stat-label">Días al año</span>
+        </div>
+    </div>
+
+    <!-- GALERÍA -->
+    <section class="galeria">
+        <span class="etiqueta-seccion">Galería</span>
+        <h2>Vive la Experiencia</h2>
+        <div class="grid">
+            <img src="{% static 'imagenes/IMG_Presentacion2.jpeg' %}" alt="Vista de la cascada El Meco">
+            <img src="{% static 'imagenes/IMG_Presentacion3.jpeg' %}" alt="Actividades en el río">
+            <img src="{% static 'imagenes/IMG_Presentacion4.jpeg' %}" alt="Instalaciones El Sundial">
+            <img src="{% static 'imagenes/IMG_Presentacion6.jpeg' %}" alt="Naturaleza y paisaje">
+        </div>
+    </section>
+
+    <!-- CONTENIDO EXTRA -->
+    <section class="extra">
+        <h2>Vive la Experiencia en El Sundial</h2>
+        <p>Donde el agua, la naturaleza y la aventura se encuentran.</p>
+        <a href="{% url 'ubicacion' %}" class="btn">Cómo Llegar</a>
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'partials/footer.html' %}
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
+

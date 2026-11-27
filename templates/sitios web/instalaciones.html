@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalaciones — El Sundial</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    {% include 'partials/nav.html' %}
+
+    <!-- ENCABEZADO  -->
+    <section class="page-hero">
+        <span class="etiqueta-seccion">Comodidad en la naturaleza</span>
+        <h1>Instalaciones</h1>
+        <p>Todo lo que necesitas para una visita perfecta e inolvidable</p>
+        <div class="linea-dorada" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- SECCIONES DE INSTALACIONES -->
+    <section class="instalaciones-section">
+
+        <!-- RESTAURANTE -->
+        <div class="instalacion-item">
+            <div class="instalacion-img">
+                <img src="{% static 'imagenes/restaurante.jpeg' %}" alt="Restaurante Buffet El Sundial" class="img-instalacion">
+            </div>
+            <div class="instalacion-texto">
+                <span class="etiqueta-seccion">Gastronomía</span>
+                <h2>Restaurante Buffet</h2>
+                <p>Disfruta de una amplia selección de platillos regionales y nacionales en nuestro restaurante buffet. Preparados con ingredientes frescos y locales, nuestros cocineros crean una experiencia gastronómica que complementa perfectamente la belleza natural del lugar.</p>
+                <ul class="lista-servicios">
+                    <li><i class="fa-solid fa-check"></i> Buffet con más de 20 platillos</li>
+                    <li><i class="fa-solid fa-check"></i> Comida típica potosina</li>
+                    <li><i class="fa-solid fa-check"></i> Opciones vegetarianas disponibles</li>
+                    <li><i class="fa-solid fa-check"></i> Bebidas y postres incluidos</li>
+                    <li><i class="fa-solid fa-check"></i> Terraza con vista a la cascada</li>
+                    <li><i class="fa-solid fa-check"></i> Horario: 9:00 am – 6:00 pm</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PUESTOS COMERCIALES -->
+        <div class="instalacion-item invertido">
+            <div class="instalacion-img" style="background: linear-gradient(135deg, #c9a84c, #8b6914);">
+                <img src="{% static 'imagenes/Puesto.jpeg' %}" alt="Puestos comerciales El Sundial" class="img-instalacion">
+            </div>
+            <div class="instalacion-texto">
+                <span class="etiqueta-seccion">Comercio</span>
+                <h2>Puestos Comerciales</h2>
+                <p>A lo largo del recinto encontrarás una variedad de puestos donde podrás adquirir artesanías locales, recuerdos, snacks y todo lo necesario para tu visita. Apoya a los comerciantes de la región llevándote un pedacito de la Sierra Potosina a casa.</p>
+                <ul class="lista-servicios">
+                    <li><i class="fa-solid fa-check"></i> Artesanías y souvenirs</li>
+                    <li><i class="fa-solid fa-check"></i> Snacks y bebidas naturales</li>
+                    <li><i class="fa-solid fa-check"></i> Renta de equipo acuático</li>
+                    <li><i class="fa-solid fa-check"></i> Accesorios para actividades</li>
+                    <li><i class="fa-solid fa-check"></i> Productos locales de la región</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CABAÑAS -->
+        <div class="instalacion-item">
+            <div class="instalacion-img" style="background: linear-gradient(135deg, #3d2b1a, #6b4a2e);">
+                <img src="{% static 'imagenes/Cabaña.jpeg' %}" alt="Cabañas de descanso El Sundial" class="img-instalacion">
+            </div>
+            <div class="instalacion-texto">
+                <span class="etiqueta-seccion">Hospedaje</span>
+                <h2>Cabañas de Descanso</h2>
+                <p>Extiende tu estancia y despierta con el sonido de la cascada. Nuestras cabañas están diseñadas para brindar confort y privacidad en un entorno completamente natural. Perfectas para una escapada romántica o en familia.</p>
+                <ul class="lista-servicios">
+                    <li><i class="fa-solid fa-check"></i> Cabañas para 2, 4 y 6 personas</li>
+                    <li><i class="fa-solid fa-check"></i> Baño privado y ropa de cama</li>
+                    <li><i class="fa-solid fa-check"></i> Terraza y área de fogata</li>
+                    <li><i class="fa-solid fa-check"></i> WiFi en zona común</li>
+                    <li><i class="fa-solid fa-check"></i> Desayuno incluido</li>
+                    <li><i class="fa-solid fa-check"></i> Reservaciones con anticipación</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- MIRADORES -->
+        <div class="instalacion-item invertido">
+            <div class="instalacion-img" style="background: linear-gradient(135deg, #1a4a6b, #1e8fa5);">
+                <img src="{% static 'imagenes/mirador.jpeg' %}" alt="Miradores naturales El Sundial" class="img-instalacion">
+            </div>
+            <div class="instalacion-texto">
+                <span class="etiqueta-seccion">Vistas panorámicas</span>
+                <h2>Miradores Naturales</h2>
+                <p>Sube a nuestros miradores estratégicamente ubicados para contemplar vistas panorámicas de la cascada, el río y el valle. El lugar perfecto para fotografías, momentos de meditación y observación de la flora y fauna local.</p>
+                <ul class="lista-servicios">
+                    <li><i class="fa-solid fa-check"></i> 3 miradores a distintas alturas</li>
+                    <li><i class="fa-solid fa-check"></i> Barandales y acceso seguro</li>
+                    <li><i class="fa-solid fa-check"></i> Vista directa a la cascada principal</li>
+                    <li><i class="fa-solid fa-check"></i> Ideal para fotografía y birdwatching</li>
+                    <li><i class="fa-solid fa-check"></i> Acceso libre incluido en tu entrada</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CONTENIDO EXTRA -->
+    <section class="extra">
+        <h2>Planifica Tu Visita Perfecta</h2>
+        <p>Contáctanos para reservar cabañas o cualquier servicio especial.</p>
+        <a href="{% url 'ubicacion' %}" class="btn">Ver Contacto</a>
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'partials/footer.html' %}
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
+
