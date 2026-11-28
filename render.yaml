@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: paraje-el-chalan
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn miweb.wsgi:application --bind 0.0.0.0:$PORT"
+    plan: free
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: WEB_CONCURRENCY
+        value: "2"

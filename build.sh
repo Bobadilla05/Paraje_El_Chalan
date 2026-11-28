@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 # Detener el proceso si ocurre un error
@@ -12,3 +11,4 @@ python manage.py collectstatic --no-input
 
 # Aplicar migraciones de la base de datos
 python manage.py migrate
+

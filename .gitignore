@@ -17,3 +17,6 @@ db_backup_antes_correccion.sqlite3
 
 # Configuración local
 .vscode/
+
+# Archivos estáticos generados (collectstatic)
+staticfiles/
