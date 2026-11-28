@@ -37,6 +37,9 @@ ALLOWED_HOSTS = [
     ).split(',')
 ]
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://paraje-el-chalan.onrender.com',
+]
 # Application definition
 
 INSTALLED_APPS = [
